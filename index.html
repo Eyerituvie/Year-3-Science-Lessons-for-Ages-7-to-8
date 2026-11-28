@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sprout Science | Year 3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Sprout Science home">
+      <span class="brand-mark" aria-hidden="true">🌱</span>
+      <span>Sprout Science</span>
+    </a>
+    <div class="header-actions">
+      <div class="streak" aria-label="3 day streak">🔥 <strong>3</strong></div>
+      <button class="profile" type="button" aria-label="Student profile">
+        <span>Y</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <div class="powerpoint-download">
+      <div>
+        <strong>Ready to write down what you learned?</strong>
+        <p>Open your PowerPoint sheet and add your own science notes.</p>
+      </div>
+      <button class="powerpoint-button" id="openPowerpointSheet" type="button" aria-haspopup="dialog">
+        <span aria-hidden="true">📊</span> Powerpoint Sheet
+      </button>
+    </div>
+
+    <section class="lesson-heading">
+      <div>
+        <p class="eyebrow">YEAR 3 · SCIENCE</p>
+        <h1>Super Plants</h1>
+        <p class="subtitle">Discover the amazing parts of a plant</p>
+      </div>
+      <div class="progress-ring" aria-label="Lesson progress: 2 of 5 steps complete">
+        <svg viewBox="0 0 44 44" role="img" aria-hidden="true">
+          <circle class="ring-track" cx="22" cy="22" r="18"></circle>
+          <circle class="ring-value" cx="22" cy="22" r="18"></circle>
+        </svg>
+        <span><strong id="progressCount">2</strong>/5</span>
+      </div>
+    </section>
+
+    <nav class="lesson-tabs" aria-label="Lesson sections">
+      <button class="tab active" type="button" data-section="learn"><span>1</span> Learn</button>
+      <button class="tab" type="button" data-section="explore"><span>2</span> Explore</button>
+      <button class="tab" type="button" data-section="quiz"><span>3</span> Quiz</button>
+      <button class="tab" type="button" data-section="finished"><span>4</span> Finished</button>
+    </nav>
+
+    <section class="lesson-card active" id="learn" aria-labelledby="learnTitle">
+      <div class="lesson-grid">
+        <div class="plant-stage">
+          <div class="sun" aria-hidden="true">☀️</div>
+          <div class="cloud cloud-one" aria-hidden="true"></div>
+          <div class="cloud cloud-two" aria-hidden="true"></div>
+          <div class="plant-illustration" aria-label="Illustration of a flowering plant">
+            <div class="flower" aria-label="Flower">
+              <div class="petal p1"></div>
+              <div class="petal p2"></div>
+              <div class="petal p3"></div>
+              <div class="petal p4"></div>
+              <div class="flower-centre"></div>
+            </div>
+            <div class="stem"></div>
+            <div class="leaf leaf-left"></div>
+            <div class="leaf leaf-right"></div>
+            <div class="soil-line"></div>
+            <div class="root r1"></div>
+            <div class="root r2"></div>
+            <div class="root r3"></div>
+          </div>
+        </div>
+
+        <article class="lesson-copy">
+          <p class="section-label">TODAY'S MISSION</p>
+          <h2 id="learnTitle">Meet the plant crew!</h2>
+          <p>Every plant has special parts that help it grow and survive. Tap a plant card to learn what it does.</p>
+
+          <div class="plant-cards">
+            <button class="plant-card selected" type="button" data-part="flower">
+              <span class="card-icon pink">🌸</span>
+              <span><strong>Flower</strong><small>Makes seeds</small></span>
+              <span class="card-arrow">›</span>
+            </button>
+            <button class="plant-card" type="button" data-part="leaf">
+              <span class="card-icon green">🍃</span>
+              <span><strong>Leaves</strong><small>Make food</small></span>
+              <span class="card-arrow">›</span>
+            </button>
+            <button class="plant-card" type="button" data-part="stem">
+              <span class="card-icon brown">🪴</span>
+              <span><strong>Stem</strong><small>Carries water</small></span>
+              <span class="card-arrow">›</span>
+            </button>
+            <button class="plant-card" type="button" data-part="root">
+              <span class="card-icon orange">🌰</span>
+              <span><strong>Roots</strong><small>Anchor &amp; absorb</small></span>
+              <span class="card-arrow">›</span>
+            </button>
+          </div>
+
+          <div class="fact-box" id="factBox" aria-live="polite">
+            <span class="fact-icon">💡</span>
+            <div>
+              <strong>Flower fact</strong>
+              <p>The flower makes seeds so new plants can grow.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="lesson-footer">
+        <button class="text-button" type="button" id="backButton" disabled>← Back</button>
+        <button class="primary-button" type="button" data-next="explore">Continue <span>→</span></button>
+      </div>
+    </section>
+
+    <section class="lesson-card" id="explore" aria-labelledby="exploreTitle">
+      <div class="explore-wrap">
+        <p class="section-label">HANDS-ON CHALLENGE</p>
+        <h2 id="exploreTitle">Build a healthy plant</h2>
+        <p class="challenge-copy">Choose one thing that each plant needs to grow.</p>
+        <div class="explore-grid">
+          <button class="choice-card" type="button" data-choice="sun">
+            <span class="choice-emoji">☀️</span>
+            <strong>Sunlight</strong>
+            <span class="choice-check">✓</span>
+          </button>
+          <button class="choice-card" type="button" data-choice="water">
+            <span class="choice-emoji">💧</span>
+            <strong>Water</strong>
+            <span class="choice-check">✓</span>
+          </button>
+          <button class="choice-card" type="button" data-choice="soil">
+            <span class="choice-emoji">🌱</span>
+            <strong>Good soil</strong>
+            <span class="choice-check">✓</span>
+          </button>
+          <button class="choice-card" type="button" data-choice="air">
+            <span class="choice-emoji">🌬️</span>
+            <strong>Air</strong>
+            <span class="choice-check">✓</span>
+          </button>
+        </div>
+        <div class="growth-message" id="growthMessage" aria-live="polite">
+          Select all four needs to help the seedling grow!
+        </div>
+        <div class="seedling" id="seedling" aria-label="Plant growth preview">
+          <div class="seedling-pot">🪴</div>
+        </div>
+      </div>
+      <div class="lesson-footer">
+        <button class="text-button" type="button" data-back="learn">← Back</button>
+        <button class="primary-button" type="button" data-next="quiz" id="exploreContinue" disabled>Continue <span>→</span></button>
+      </div>
+    </section>
+
+    <section class="lesson-card" id="quiz" aria-labelledby="quizTitle">
+      <div class="quiz-wrap">
+        <p class="section-label">QUICK CHECK</p>
+        <h2 id="quizTitle">Can you remember?</h2>
+        <div class="quiz-progress" aria-label="Question 1 of 3">
+          <span class="quiz-dot current"></span><span class="quiz-dot"></span><span class="quiz-dot"></span>
+        </div>
+        <p class="question" id="questionText">Which plant part takes in water from the soil?</p>
+        <div class="answers" id="answers">
+          <button type="button" data-answer="wrong"><span>A</span> Flower</button>
+          <button type="button" data-answer="wrong"><span>B</span> Leaf</button>
+          <button type="button" data-answer="correct"><span>C</span> Roots</button>
+          <button type="button" data-answer="wrong"><span>D</span> Stem</button>
+        </div>
+        <p class="answer-feedback" id="answerFeedback" aria-live="polite"></p>
+      </div>
+      <div class="lesson-footer">
+        <button class="text-button" type="button" data-back="explore">← Back</button>
+        <button class="primary-button" type="button" id="quizNext" disabled>Next <span>→</span></button>
+      </div>
+    </section>
+
+    <section class="lesson-card" id="finished" aria-labelledby="finishedTitle">
+      <div class="finished-wrap">
+        <div class="celebration" aria-hidden="true">🎉</div>
+        <p class="section-label">MISSION COMPLETE</p>
+        <h2 id="finishedTitle">Fantastic, plant explorer!</h2>
+        <p>You discovered how plants grow and survive.</p>
+        <div class="reward">
+          <span>🌱</span>
+          <div><strong>Plant Expert</strong><small>Badge earned</small></div>
+        </div>
+        <button class="primary-button replay-button" type="button" id="replayButton">Play again <span>↻</span></button>
+      </div>
+    </section>
+
+    <section class="materials-video" id="everydayMaterials" aria-labelledby="materialsVideoTitle">
+      <div class="video-heading">
+        <div>
+          <p class="section-label">NEXT SCIENCE VIDEO</p>
+          <h2 id="materialsVideoTitle">Everyday Materials</h2>
+        </div>
+        <span class="video-duration">1:40 min</span>
+      </div>
+
+      <div class="video-player" id="videoPlayer">
+        <div class="video-stage" aria-live="polite">
+          <div class="video-slide active" data-slide="0">
+            <span class="video-kicker">CHAPTER 1</span>
+            <h3>What are materials?</h3>
+            <p>Every object is made from a material.</p>
+            <div class="object-row">
+              <div class="object-card"><span>🪵</span><strong>Wood</strong></div>
+              <div class="object-card"><span>🥤</span><strong>Plastic</strong></div>
+              <div class="object-card"><span>🪙</span><strong>Metal</strong></div>
+              <div class="object-card"><span>🧵</span><strong>Fabric</strong></div>
+            </div>
+          </div>
+
+          <div class="video-slide" data-slide="1">
+            <span class="video-kicker">CHAPTER 2</span>
+            <h3>Look at the properties</h3>
+            <p>Materials can be hard, soft, smooth or rough.</p>
+            <div class="property-row">
+              <div class="property-card"><span class="stone">🪨</span><strong>Hard</strong></div>
+              <div class="property-card"><span class="cushion">🧸</span><strong>Soft</strong></div>
+              <div class="property-card"><span class="glass">🧊</span><strong>Smooth</strong></div>
+              <div class="property-card"><span class="grater">🧽</span><strong>Rough</strong></div>
+            </div>
+          </div>
+
+          <div class="video-slide" data-slide="2">
+            <span class="video-kicker">CHAPTER 3</span>
+            <h3>Why is one material useful?</h3>
+            <p>The best material depends on the job.</p>
+            <div class="use-row">
+              <div class="use-card"><span>☂️</span><strong>Umbrella</strong><small>Waterproof</small></div>
+              <div class="use-card"><span>🧤</span><strong>Gloves</strong><small>Warm &amp; soft</small></div>
+              <div class="use-card"><span>🔩</span><strong>Hammer</strong><small>Strong</small></div>
+            </div>
+          </div>
+
+          <div class="video-slide" data-slide="3">
+            <span class="video-kicker">CHAPTER 4</span>
+            <h3>Choose wisely</h3>
+            <p>Which material would make a good window?</p>
+            <div class="choose-row">
+              <button class="choose-option" type="button" data-good="false"><span>🧱</span><strong>Brick</strong></button>
+              <button class="choose-option" type="button" data-good="true"><span>🪟</span><strong>Glass</strong></button>
+              <button class="choose-option" type="button" data-good="false"><span>🪵</span><strong>Wood</strong></button>
+            </div>
+            <p class="choose-feedback" id="chooseFeedback" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="video-controls">
+          <button class="video-play" id="videoPlay" type="button" aria-label="Play video">▶</button>
+          <span class="video-time" id="videoTime">0:00 / 1:40</span>
+          <div class="video-track" id="videoTrack" role="slider" aria-label="Video progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+            <div class="video-track-fill" id="videoTrackFill"></div>
+          </div>
+          <button class="video-chapter" id="videoChapter" type="button">Chapter 1 / 4</button>
+          <button class="video-fullscreen" id="videoFullscreen" type="button" aria-label="Enter fullscreen">⛶</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="sheet-overlay" id="powerpointSheetOverlay" hidden>
+    <section class="sheet-dialog" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" tabindex="-1">
+      <div class="sheet-topbar">
+        <div>
+          <p class="section-label">MY SCIENCE NOTES</p>
+          <h2 id="sheetTitle">Powerpoint Sheet</h2>
+        </div>
+        <button class="sheet-close" id="closePowerpointSheet" type="button" aria-label="Close sheet">×</button>
+      </div>
+      <div class="sheet-content">
+        <p class="sheet-topic">Everyday Materials</p>
+        <label for="learningNotes">What have we learnt today?</label>
+        <p class="sheet-prompt">Write a few words, a sentence, or your favourite new fact.</p>
+        <textarea id="learningNotes" rows="7" placeholder="Today I learnt that..."></textarea>
+        <div class="sheet-actions">
+          <p id="sheetSaveStatus" role="status" aria-live="polite"></p>
+          <button class="primary-button" id="saveLearningNotes" type="button">Save notes</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
